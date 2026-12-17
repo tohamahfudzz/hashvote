@@ -1,0 +1,11 @@
+/* HashVote - frontend/assets/css/pemilihan.css
+ * Tampilan daftar dan detail pemilihan untuk admin. */
+
+.phase-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+#election-table-body td {
+    vertical-align: middle;
+}

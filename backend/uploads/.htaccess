@@ -1,0 +1,33 @@
+# HashVote - backend/uploads/.htaccess
+# Folder ini hanya untuk file unggahan (misalnya foto kandidat).
+# Mencegah file yang diunggah dijalankan sebagai skrip di server.
+
+# Tidak menampilkan daftar isi folder
+Options -Indexes -ExecCGI
+
+# Tolak akses ke semua jenis file skrip/eksekusi
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|phps|cgi|pl|py|sh|asp|aspx|jsp)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Matikan mesin PHP di folder ini (jika PHP berjalan sebagai modul Apache)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# Browser tidak boleh menebak tipe file (mencegah gambar palsu dijalankan)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

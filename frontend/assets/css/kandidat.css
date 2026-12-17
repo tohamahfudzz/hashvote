@@ -1,0 +1,16 @@
+/* HashVote - frontend/assets/css/kandidat.css
+ * Tampilan daftar dan form kandidat untuk admin. */
+
+.candidate-number {
+    width: 4.5rem;
+}
+
+.candidate-text {
+    max-width: 22rem;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+#candidate-table-body td {
+    vertical-align: middle;
+}

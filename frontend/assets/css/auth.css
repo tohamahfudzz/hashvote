@@ -1,0 +1,47 @@
+/* HashVote - frontend/assets/css/auth.css
+ * Tampilan halaman login dan registrasi. */
+
+.auth-page {
+    min-height: 100vh;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--hv-border);
+    border-radius: var(--hv-radius);
+}
+
+.auth-brand {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--hv-primary);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+}
+
+.auth-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+    color: var(--hv-muted);
+    margin-bottom: 1.5rem;
+}
+
+.auth-footer {
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+    text-align: center;
+    color: var(--hv-muted);
+}

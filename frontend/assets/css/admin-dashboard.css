@@ -1,0 +1,12 @@
+/* HashVote - frontend/assets/css/admin-dashboard.css
+ * Tampilan kartu ringkasan pada dashboard admin. */
+
+.summary-card {
+    text-align: center;
+}
+
+.summary-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--hv-primary);
+}

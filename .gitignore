@@ -1,0 +1,25 @@
+# HashVote - .gitignore
+
+# Konfigurasi lokal berisi password database - JANGAN diunggah ke GitHub
+backend/config/database.local.php
+.env
+.env.*
+
+# File unggahan pengguna (struktur folder tetap disimpan lewat .htaccess)
+backend/uploads/*
+!backend/uploads/.htaccess
+!backend/uploads/kandidat/
+backend/uploads/kandidat/*
+!backend/uploads/kandidat/.gitkeep
+
+# Log dan file sementara
+*.log
+*.tmp
+*.bak
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

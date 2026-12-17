@@ -1,0 +1,16 @@
+/* HashVote - frontend/assets/css/pemilih.css
+ * Tampilan dashboard dan daftar pemilihan untuk pemilih. */
+
+.election-card {
+    height: 100%;
+}
+
+.election-period {
+    font-size: 0.9rem;
+    color: var(--hv-muted);
+}
+
+.status-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+}

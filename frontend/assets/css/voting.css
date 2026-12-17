@@ -1,0 +1,53 @@
+/* HashVote - voting.css: kartu kandidat dan halaman voting pemilih */
+
+.candidate-card {
+    cursor: pointer;
+    height: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    border: 2px solid var(--hv-border);
+}
+
+.candidate-card:hover {
+    border-color: var(--hv-primary);
+}
+
+.candidate-card.is-selected {
+    border-color: var(--hv-accent);
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.2);
+}
+
+.candidate-card:focus-visible {
+    outline: 3px solid var(--hv-primary);
+    outline-offset: 2px;
+}
+
+.candidate-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--hv-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.candidate-card.is-selected .candidate-badge {
+    background: var(--hv-accent);
+}
+
+.candidate-section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--hv-muted);
+}
+
+.candidate-text {
+    white-space: pre-line;
+    margin-bottom: 0;
+}

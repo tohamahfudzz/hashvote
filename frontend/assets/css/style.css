@@ -1,0 +1,59 @@
+/* HashVote - frontend/assets/css/style.css
+ * Gaya dasar yang dipakai semua halaman. Komponen khusus ada di file CSS masing-masing. */
+
+:root {
+    --hv-primary: #1f4e79;
+    --hv-primary-dark: #163a5a;
+    --hv-accent: #2e8b57;
+    --hv-bg: #f3f6fa;
+    --hv-text: #1d2733;
+    --hv-muted: #64748b;
+    --hv-border: #dbe3ec;
+    --hv-radius: 12px;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--hv-text);
+    background-color: var(--hv-bg);
+}
+
+a {
+    color: var(--hv-primary);
+}
+
+.hv-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--hv-border);
+}
+
+.hv-brand {
+    font-weight: 700;
+    color: var(--hv-primary) !important;
+    letter-spacing: 0.3px;
+}
+
+.hv-card {
+    border: 1px solid var(--hv-border);
+    border-radius: var(--hv-radius);
+}
+
+.btn-primary {
+    background-color: var(--hv-primary);
+    border-color: var(--hv-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--hv-primary-dark);
+    border-color: var(--hv-primary-dark);
+}
+
+.hv-muted {
+    color: var(--hv-muted);
+}
+
+.hv-footer {
+    color: var(--hv-muted);
+    font-size: 0.875rem;
+}
