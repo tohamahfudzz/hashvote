@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -40,13 +41,21 @@
                 <span id="phase-badge" class="badge phase-badge text-bg-light">-</span>
             </div>
         </div>
+
         <p class="hv-muted mb-4">
             Hanya pemilih yang terdaftar di sini yang boleh memberikan suara pada pemilihan ini.
-            Akun baru tidak otomatis berhak memilih.
+            Akun baru tidak otomatis berhak memilih. Daftar terkunci begitu pemilihan diaktifkan dan dapat diperiksa oleh para pemilih,
+            jadi pastikan sudah lengkap sebelum mengaktifkan.
         </p>
 
         <div id="closed-note" class="alert alert-light border small d-none">
-            Pemilihan sudah selesai, daftar pemilih tidak bisa diubah lagi.
+            Pemilihan sudah diaktifkan, daftar pemilih terkunci dan tidak bisa diubah lagi.
+        </div>
+
+        <div class="small hv-muted mb-3">
+            Sidik jari daftar pemilih (SHA-256):
+            <code id="list-fingerprint" class="user-select-all text-break">-</code>
+            <span id="list-lock-status" class="badge ms-1 d-none"></span>
         </div>
 
         <div class="row g-4">
@@ -54,14 +63,22 @@
                 <div class="card hv-card h-100">
                     <div class="card-body">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                            <h2 class="h5 fw-bold mb-0">Pemilih terdaftar <span class="badge text-bg-secondary" id="voter-count">0</span></h2>
-                            <button type="button" class="btn btn-outline-danger btn-sm" id="remove-btn">Cabut hak memilih</button>
+                            <h2 class="h5 fw-bold mb-0">
+                                Pemilih terdaftar
+                                <span class="badge text-bg-secondary" id="voter-count">0</span>
+                            </h2>
+                            <button type="button" class="btn btn-outline-danger btn-sm" id="remove-btn">
+                                Cabut hak memilih
+                            </button>
                         </div>
+
                         <div class="table-responsive voter-scroll">
                             <table class="table table-sm table-hover align-middle mb-0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th scope="col" style="width: 2rem;"><input class="form-check-input" type="checkbox" id="voters-select-all" aria-label="Pilih semua pemilih terdaftar"></th>
+                                        <th scope="col" style="width: 2rem;">
+                                            <input class="form-check-input" type="checkbox" id="voters-select-all" aria-label="Pilih semua pemilih terdaftar">
+                                        </th>
                                         <th scope="col">Nama</th>
                                         <th scope="col">Status suara</th>
                                     </tr>
@@ -69,8 +86,14 @@
                                 <tbody id="voter-table-body"></tbody>
                             </table>
                         </div>
-                        <div id="voter-empty" class="py-3 text-center hv-muted d-none">Belum ada pemilih terdaftar.</div>
-                        <p class="hv-muted small mt-3 mb-0">Pemilih yang sudah memberikan suara tidak bisa dicabut haknya.</p>
+
+                        <div id="voter-empty" class="py-3 text-center hv-muted d-none">
+                            Belum ada pemilih terdaftar.
+                        </div>
+
+                        <p class="hv-muted small mt-3 mb-0">
+                            Pemilih yang sudah memberikan suara tidak bisa dicabut haknya.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -79,23 +102,41 @@
                 <div class="card hv-card h-100">
                     <div class="card-body">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                            <h2 class="h5 fw-bold mb-0">Akun tersedia <span class="badge text-bg-secondary" id="available-count">0</span></h2>
-                            <button type="button" class="btn btn-primary btn-sm" id="assign-btn">Daftarkan terpilih</button>
+                            <h2 class="h5 fw-bold mb-0">Undang pemilih</h2>
+                            <button type="button" class="btn btn-primary btn-sm" id="assign-btn">
+                                Undang terpilih
+                            </button>
                         </div>
-                        <input type="search" class="form-control form-control-sm mb-3" id="available-search" placeholder="Cari nama, username, atau email" aria-label="Cari akun">
+
+                        <input
+                            type="search"
+                            class="form-control form-control-sm"
+                            id="available-search"
+                            placeholder="Ketik username unik (minimal 3 karakter)"
+                            aria-label="Cari username unik"
+                            autocomplete="off"
+                            maxlength="33"
+                        >
+
+                        <div class="form-text mb-3">
+                            Pencarian berdasarkan awalan username unik pemilih.
+                        </div>
+
                         <div class="table-responsive voter-scroll">
                             <table class="table table-sm table-hover align-middle mb-0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th scope="col" style="width: 2rem;"><input class="form-check-input" type="checkbox" id="available-select-all" aria-label="Pilih semua akun tersedia"></th>
-                                        <th scope="col">Nama</th>
-                                        <th scope="col">Username</th>
+                                        <th scope="col" style="width: 2rem;"></th>
+                                        <th scope="col">Username unik</th>
                                     </tr>
                                 </thead>
                                 <tbody id="available-table-body"></tbody>
                             </table>
                         </div>
-                        <div id="available-empty" class="py-3 text-center hv-muted d-none">Tidak ada akun yang tersedia.</div>
+
+                        <div id="available-empty" class="py-3 text-center hv-muted">
+                            Ketik username untuk mencari pemilih.
+                        </div>
                     </div>
                 </div>
             </div>

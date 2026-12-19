@@ -1,0 +1,464 @@
+{
+  "communities": {
+    "0": [
+      "backend_api_admin_pemilihan_list",
+      "backend_api_admin_pemilihan_list_closure_1",
+      "backend_api_pemilih_pemilihan_list",
+      "backend_api_pemilih_pemilihan_list_closure_1",
+      "backend_api_pemilih_pemilihan_list_formatelectionforvoter",
+      "backend_api_pemilih_voting_status",
+      "backend_api_pemilih_voting_status_formatvotestatus",
+      "backend_includes_helpers",
+      "backend_includes_helpers_candidateseditable",
+      "backend_includes_helpers_clientip",
+      "backend_includes_helpers_electionhasvotes",
+      "backend_includes_helpers_electionphase",
+      "backend_includes_helpers_getelectiontally",
+      "backend_includes_helpers_iselectionopen",
+      "backend_includes_helpers_lockelection",
+      "backend_includes_helpers_php_pdo",
+      "backend_includes_helpers_queryint",
+      "backend_includes_helpers_writeauditlog"
+    ],
+    "1": [
+      "backend_includes_response",
+      "backend_includes_response_closure_1",
+      "backend_includes_response_jsonerror",
+      "backend_includes_response_jsonsuccess",
+      "backend_includes_response_registerapierrorhandler",
+      "backend_includes_response_requiremethod",
+      "backend_includes_response_sendjson",
+      "backend_includes_validation",
+      "backend_includes_validation_getjsoninput",
+      "backend_includes_validation_inputstring",
+      "backend_includes_validation_missingfields",
+      "backend_includes_validation_parsedatetime",
+      "backend_includes_validation_topositiveint",
+      "backend_includes_validation_validateemail",
+      "backend_includes_validation_validatefullname",
+      "backend_includes_validation_validatepassword",
+      "backend_includes_validation_validateusername",
+      "throwable"
+    ],
+    "2": [
+      "frontend_assets_js_admin_pemilihan_detail",
+      "frontend_assets_js_admin_pemilihan_detail_buildactionbutton",
+      "frontend_assets_js_admin_pemilihan_detail_buildcandidaterow",
+      "frontend_assets_js_admin_pemilihan_detail_buildcell",
+      "frontend_assets_js_admin_pemilihan_detail_changestatus",
+      "frontend_assets_js_admin_pemilihan_detail_deletecandidate",
+      "frontend_assets_js_admin_pemilihan_detail_formatpercent",
+      "frontend_assets_js_admin_pemilihan_detail_loaddetail",
+      "frontend_assets_js_admin_pemilihan_detail_phase_badge_class",
+      "frontend_assets_js_admin_pemilihan_detail_phase_labels",
+      "frontend_assets_js_admin_pemilihan_detail_publishresult",
+      "frontend_assets_js_admin_pemilihan_detail_readelectionidfromurl",
+      "frontend_assets_js_admin_pemilihan_detail_renderactions",
+      "frontend_assets_js_admin_pemilihan_detail_rendercandidates",
+      "frontend_assets_js_admin_pemilihan_detail_renderelection",
+      "frontend_assets_js_admin_pemilihan_detail_status_labels",
+      "frontend_assets_js_admin_pemilihan_detail_truncate"
+    ],
+    "3": [
+      "frontend_assets_js_auth",
+      "frontend_assets_js_auth_bindlogoutbuttons",
+      "frontend_assets_js_auth_clearfielderrors",
+      "frontend_assets_js_auth_fieldvalue",
+      "frontend_assets_js_auth_handleloginsubmit",
+      "frontend_assets_js_auth_handleregistersubmit",
+      "frontend_assets_js_auth_hidealert",
+      "frontend_assets_js_auth_initloginpage",
+      "frontend_assets_js_auth_initregisterpage",
+      "frontend_assets_js_auth_loadsession",
+      "frontend_assets_js_auth_logout",
+      "frontend_assets_js_auth_protectpage",
+      "frontend_assets_js_auth_redirecttorolehome",
+      "frontend_assets_js_auth_role_home_page",
+      "frontend_assets_js_auth_setbusy",
+      "frontend_assets_js_auth_showalert",
+      "frontend_assets_js_auth_showfielderrors"
+    ],
+    "4": [
+      "backend_config_database",
+      "backend_config_database_getdatabaseconfig",
+      "backend_config_database_getdatabaseconnection",
+      "backend_config_database_php_pdo",
+      "backend_includes_auth",
+      "backend_includes_auth_clearsession",
+      "backend_includes_auth_currentuser",
+      "backend_includes_auth_getcsrftoken",
+      "backend_includes_auth_isloginthrottled",
+      "backend_includes_auth_loginuser",
+      "backend_includes_auth_logoutuser",
+      "backend_includes_auth_php_pdo",
+      "backend_includes_auth_requireauth",
+      "backend_includes_auth_requirecsrf",
+      "backend_includes_auth_startsecuresession"
+    ],
+    "5": [
+      "backend_security_hash",
+      "backend_security_hash_canonicaljson",
+      "backend_security_hash_chain",
+      "backend_security_hash_chain_appendvotetochain",
+      "backend_security_hash_chain_buildvotepayload",
+      "backend_security_hash_chain_chainerror",
+      "backend_security_hash_chain_computerecordhash",
+      "backend_security_hash_chain_createchainhead",
+      "backend_security_hash_chain_php_pdo",
+      "backend_security_hash_chain_verifyvotechain",
+      "backend_security_hash_hashequals",
+      "backend_security_hash_sha256",
+      "backend_security_hash_sortkeysrecursive"
+    ],
+    "6": [
+      "frontend_assets_js_admin_kandidat",
+      "frontend_assets_js_admin_kandidat_deletekandidat",
+      "frontend_assets_js_admin_kandidat_handlekandidatsubmit",
+      "frontend_assets_js_admin_kandidat_initkandidatform",
+      "frontend_assets_js_admin_kandidat_initkandidatlist",
+      "frontend_assets_js_admin_kandidat_kandidat_phase_badge_class",
+      "frontend_assets_js_admin_kandidat_kandidat_phase_labels",
+      "frontend_assets_js_admin_kandidat_kandidatcell",
+      "frontend_assets_js_admin_kandidat_loadkandidatlist",
+      "frontend_assets_js_admin_kandidat_readpositiveparam",
+      "frontend_assets_js_admin_kandidat_renderkandidatrows"
+    ],
+    "7": [
+      "frontend_assets_js_admin_pemilih",
+      "frontend_assets_js_admin_pemilih_availableaccounts",
+      "frontend_assets_js_admin_pemilih_checkboxcell",
+      "frontend_assets_js_admin_pemilih_checkedids",
+      "frontend_assets_js_admin_pemilih_loadpemilih",
+      "frontend_assets_js_admin_pemilih_pemilih_phase_badge_class",
+      "frontend_assets_js_admin_pemilih_pemilih_phase_labels",
+      "frontend_assets_js_admin_pemilih_renderavailable",
+      "frontend_assets_js_admin_pemilih_rendervoters",
+      "frontend_assets_js_admin_pemilih_submitassign",
+      "frontend_assets_js_admin_pemilih_toggleall"
+    ],
+    "8": [
+      "frontend_assets_js_admin_pemilihan",
+      "frontend_assets_js_admin_pemilihan_admin_phase_badge_class",
+      "frontend_assets_js_admin_pemilihan_admin_phase_labels",
+      "frontend_assets_js_admin_pemilihan_buildcell",
+      "frontend_assets_js_admin_pemilihan_buildelectionrow",
+      "frontend_assets_js_admin_pemilihan_formatperiod",
+      "frontend_assets_js_admin_pemilihan_handlecreateelection",
+      "frontend_assets_js_admin_pemilihan_initlistpage",
+      "frontend_assets_js_admin_pemilihan_inittambahpage",
+      "frontend_assets_js_admin_pemilihan_loadelections",
+      "frontend_assets_js_admin_pemilihan_renderelections"
+    ],
+    "9": [
+      "backend_api_admin_pemilihan_update",
+      "backend_api_admin_pemilihan_update_closure_1",
+      "backend_api_admin_pemilihan_update_electionupdaterejected",
+      "backend_api_admin_pemilihan_update_electionupdaterejected_construct",
+      "backend_api_pemilih_voting_submit",
+      "backend_api_pemilih_voting_submit_castvote",
+      "backend_api_pemilih_voting_submit_php_pdo",
+      "backend_api_pemilih_voting_submit_voterejected",
+      "backend_api_pemilih_voting_submit_voterejected_construct",
+      "runtimeexception"
+    ],
+    "10": [
+      "frontend_assets_js_pemilih_pemilihan",
+      "frontend_assets_js_pemilih_pemilihan_pmh_phase_badge",
+      "frontend_assets_js_pemilih_pemilihan_pmh_phase_labels",
+      "frontend_assets_js_pemilih_pemilihan_pmhactions",
+      "frontend_assets_js_pemilih_pemilihan_pmhbadge",
+      "frontend_assets_js_pemilih_pemilihan_pmhcandidatecard",
+      "frontend_assets_js_pemilih_pemilihan_pmhlink",
+      "frontend_assets_js_pemilih_pemilihan_pmhloaddetail",
+      "frontend_assets_js_pemilih_pemilihan_pmhloadlist",
+      "frontend_assets_js_pemilih_pemilihan_pmhvotebadge"
+    ],
+    "11": [
+      "frontend_assets_js_admin_audit",
+      "frontend_assets_js_admin_audit_loadchain",
+      "frontend_assets_js_admin_audit_loadelectionoptions",
+      "frontend_assets_js_admin_audit_loadlogs",
+      "frontend_assets_js_admin_audit_onelectionchange",
+      "frontend_assets_js_admin_audit_renderchainempty",
+      "frontend_assets_js_admin_audit_renderverify",
+      "frontend_assets_js_admin_audit_runverify"
+    ],
+    "12": [
+      "frontend_assets_js_api",
+      "frontend_assets_js_api_apiget",
+      "frontend_assets_js_api_apipost",
+      "frontend_assets_js_api_apirequest",
+      "frontend_assets_js_api_formatdate",
+      "frontend_assets_js_api_redirectto",
+      "frontend_assets_js_api_setcsrftoken"
+    ],
+    "13": [
+      "frontend_assets_js_pemilih_dashboard",
+      "frontend_assets_js_pemilih_dashboard_buildbadge",
+      "frontend_assets_js_pemilih_dashboard_buildelectioncard",
+      "frontend_assets_js_pemilih_dashboard_buildvotestatusbadge",
+      "frontend_assets_js_pemilih_dashboard_loadelections",
+      "frontend_assets_js_pemilih_dashboard_phase_badge_class",
+      "frontend_assets_js_pemilih_dashboard_phase_labels"
+    ],
+    "14": [
+      "backend_security_password",
+      "backend_security_password_dummypasswordverify",
+      "backend_security_password_getpasswordoptions",
+      "backend_security_password_hashpassword",
+      "backend_security_password_passwordneedsrehash",
+      "backend_security_password_verifypassword"
+    ],
+    "15": [
+      "frontend_assets_js_admin_dashboard",
+      "frontend_assets_js_admin_dashboard_dashboard_phase_badge_class",
+      "frontend_assets_js_admin_dashboard_dashboard_phase_labels",
+      "frontend_assets_js_admin_dashboard_loaddashboard",
+      "frontend_assets_js_admin_dashboard_renderrecent",
+      "frontend_assets_js_admin_dashboard_rendersummary"
+    ],
+    "16": [
+      "frontend_assets_js_pemilih_voting",
+      "frontend_assets_js_pemilih_voting_buildchoicecard",
+      "frontend_assets_js_pemilih_voting_loadcandidates",
+      "frontend_assets_js_pemilih_voting_selectcandidate",
+      "frontend_assets_js_pemilih_voting_submitvote",
+      "frontend_assets_js_pemilih_voting_votingcandidates"
+    ],
+    "17": [
+      "folder",
+      "folder_create_structure",
+      "folder_main",
+      "folder_rationale_179",
+      "pathlib"
+    ],
+    "18": [
+      "frontend_assets_js_admin_hasil",
+      "frontend_assets_js_admin_hasil_hasil_phase_labels",
+      "frontend_assets_js_admin_hasil_loadelectionoptions",
+      "frontend_assets_js_admin_hasil_loadhasil",
+      "frontend_assets_js_admin_hasil_renderhasil"
+    ],
+    "19": [
+      "backend_api_admin_audit_history",
+      "backend_api_admin_audit_history_closure_1",
+      "backend_api_admin_audit_history_closure_2"
+    ],
+    "20": [
+      "backend_api_admin_pemilih_list",
+      "backend_api_admin_pemilih_list_closure_1",
+      "backend_api_admin_pemilih_list_closure_2"
+    ],
+    "21": [
+      "frontend_assets_js_pemilih_hasil",
+      "frontend_assets_js_pemilih_hasil_phasilloaddetail",
+      "frontend_assets_js_pemilih_hasil_phasilloadlist"
+    ],
+    "22": [
+      "frontend_assets_js_pemilih_status_voting",
+      "frontend_assets_js_pemilih_status_voting_status_phase_labels",
+      "frontend_assets_js_pemilih_status_voting_statuslink"
+    ],
+    "23": [
+      "backend_api_admin_kandidat_list",
+      "backend_api_admin_kandidat_list_closure_1"
+    ],
+    "24": [
+      "backend_api_admin_kandidat_update",
+      "backend_api_admin_kandidat_update_closure_1"
+    ],
+    "25": [
+      "backend_api_admin_pemilihan_detail",
+      "backend_api_admin_pemilihan_detail_closure_1"
+    ],
+    "26": [
+      "backend_api_admin_audit_verify"
+    ],
+    "27": [
+      "backend_api_admin_hasil_list"
+    ],
+    "28": [
+      "backend_api_admin_kandidat_create"
+    ],
+    "29": [
+      "backend_api_admin_kandidat_delete"
+    ],
+    "30": [
+      "backend_api_admin_pemilih_assign"
+    ],
+    "31": [
+      "backend_api_admin_pemilihan_create"
+    ],
+    "32": [
+      "backend_api_admin_pemilihan_delete"
+    ],
+    "33": [
+      "backend_api_auth_login"
+    ],
+    "34": [
+      "backend_api_auth_logout"
+    ],
+    "35": [
+      "backend_api_auth_register"
+    ],
+    "36": [
+      "backend_api_pemilih_hasil_list"
+    ],
+    "37": [
+      "backend_config_app"
+    ]
+  },
+  "cohesion": {
+    "0": 0.16339869281045752,
+    "1": 0.13725490196078433,
+    "2": 0.22794117647058823,
+    "3": 0.27205882352941174,
+    "4": 0.23809523809523808,
+    "5": 0.28205128205128205,
+    "6": 0.3090909090909091,
+    "7": 0.2909090909090909,
+    "8": 0.2909090909090909,
+    "9": 0.2222222222222222,
+    "10": 0.4,
+    "11": 0.42857142857142855,
+    "12": 0.38095238095238093,
+    "13": 0.47619047619047616,
+    "14": 0.5333333333333333,
+    "15": 0.4666666666666667,
+    "16": 0.4666666666666667,
+    "17": 0.5,
+    "18": 0.6,
+    "19": 0.6666666666666666,
+    "20": 0.6666666666666666,
+    "21": 0.6666666666666666,
+    "22": 0.6666666666666666,
+    "23": 1.0,
+    "24": 1.0,
+    "25": 1.0,
+    "26": 1.0,
+    "27": 1.0,
+    "28": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0,
+    "33": 1.0,
+    "34": 1.0,
+    "35": 1.0,
+    "36": 1.0,
+    "37": 1.0
+  },
+  "gods": [
+    {
+      "id": "frontend_assets_js_auth_handleloginsubmit",
+      "label": "handleLoginSubmit()",
+      "degree": 9
+    },
+    {
+      "id": "frontend_assets_js_auth_handleregistersubmit",
+      "label": "handleRegisterSubmit()",
+      "degree": 8
+    },
+    {
+      "id": "backend_includes_auth_startsecuresession",
+      "label": "startSecureSession()",
+      "degree": 7
+    },
+    {
+      "id": "backend_includes_helpers_electionphase",
+      "label": "electionPhase()",
+      "degree": 7
+    },
+    {
+      "id": "backend_includes_response_jsonerror",
+      "label": "jsonError()",
+      "degree": 6
+    },
+    {
+      "id": "backend_security_hash_chain_appendvotetochain",
+      "label": "appendVoteToChain()",
+      "degree": 6
+    },
+    {
+      "id": "frontend_assets_js_admin_pemilihan_detail_loaddetail",
+      "label": "loadDetail()",
+      "degree": 6
+    },
+    {
+      "id": "frontend_assets_js_admin_pemilihan_detail_buildcandidaterow",
+      "label": "buildCandidateRow()",
+      "degree": 6
+    },
+    {
+      "id": "backend_api_pemilih_voting_submit_castvote",
+      "label": "castVote()",
+      "degree": 5
+    },
+    {
+      "id": "backend_includes_auth_currentuser",
+      "label": "currentUser()",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "{closure#1}()",
+      "target": "electionPhase()",
+      "source_files": [
+        "backend/api/admin/pemilihan/list.php",
+        "backend/includes/helpers.php"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; peripheral node `{closure#1}()` unexpectedly reaches hub `electionPhase()`"
+    },
+    {
+      "source": "formatElectionForVoter()",
+      "target": "electionPhase()",
+      "source_files": [
+        "backend/api/pemilih/pemilihan/list.php",
+        "backend/includes/helpers.php"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; peripheral node `formatElectionForVoter()` unexpectedly reaches hub `electionPhase()`"
+    },
+    {
+      "source": "formatVoteStatus()",
+      "target": "electionPhase()",
+      "source_files": [
+        "backend/api/pemilih/voting/status.php",
+        "backend/includes/helpers.php"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; peripheral node `formatVoteStatus()` unexpectedly reaches hub `electionPhase()`"
+    },
+    {
+      "source": "castVote()",
+      "target": "electionPhase()",
+      "source_files": [
+        "backend/api/pemilih/voting/submit.php",
+        "backend/includes/helpers.php"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "castVote()",
+      "target": "appendVoteToChain()",
+      "source_files": [
+        "backend/api/pemilih/voting/submit.php",
+        "backend/security/hash_chain.php"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

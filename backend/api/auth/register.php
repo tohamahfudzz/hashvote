@@ -3,14 +3,17 @@
  * HashVote - backend/api/auth/register.php
  *
  * GET  -> token CSRF dan status pendaftaran mandiri.
- * POST -> registrasi pemilih baru. Header X-CSRF-Token wajib.
- *         Body JSON: full_name, username, email, password, password_confirm
+ * POST -> registrasi akun baru. Header X-CSRF-Token wajib.
+ *         Body JSON: full_name, username_unik, email, password,
+ *                    password_confirm, role ("pemilih" atau "admin")
  *
- * Aturan keamanan:
- *  - Role SELALU 'pemilih'. Kolom "role" dari frontend diabaikan, jadi
- *    tidak ada cara mendaftar sebagai admin lewat endpoint ini.
- *  - Akun baru TIDAK otomatis berhak memilih. Hak suara hanya diberikan
- *    admin lewat admin/pemilih/assign.php (issue #1).
+ * Aturan:
+ *  - Role dipilih saat mendaftar dan tidak bisa diubah setelahnya. Admin hanya
+ *    mengelola pemilihan miliknya sendiri (lihat created_by di elections).
+ *  - username_unik: ID publik (5-30 karakter a-z, 0-9, _) untuk undangan
+ *    pemilih. Nilainya juga dipakai sebagai username login.
+ *  - Akun pemilih TIDAK otomatis berhak memilih. Hak suara hanya diberikan
+ *    admin pemilik pemilihan lewat admin/pemilih/invite.php.
  *  - Password disimpan sebagai hash Argon2id.
  */
 
@@ -38,21 +41,22 @@ if (!SELF_REGISTRATION_ENABLED) {
 }
 
 requireCsrf();
-
 $input = getJsonInput();
 
 $fullName        = inputString($input, 'full_name');
-$username        = strtolower(inputString($input, 'username'));
+$usernameUnik    = strtolower(inputString($input, 'username_unik'));
 $email           = strtolower(inputString($input, 'email'));
+$role            = inputString($input, 'role');
 $password        = is_string($input['password'] ?? null) ? $input['password'] : '';
 $passwordConfirm = is_string($input['password_confirm'] ?? null) ? $input['password_confirm'] : '';
 
 // Validasi semua kolom, kumpulkan semua kesalahan sekaligus
 $errors = array_filter([
-    'full_name' => validateFullName($fullName),
-    'username'  => validateUsername($username),
-    'email'     => validateEmail($email),
-    'password'  => validatePassword($password),
+    'full_name'     => validateFullName($fullName),
+    'username_unik' => validateUsernameUnik($usernameUnik),
+    'email'         => validateEmail($email),
+    'password'      => validatePassword($password),
+    'role'          => in_array($role, ['pemilih', 'admin'], true) ? null : 'Pilih daftar sebagai pemilih atau admin',
 ]);
 if (!isset($errors['password']) && !hash_equals($password, $passwordConfirm)) {
     $errors['password_confirm'] = 'Konfirmasi password tidak sama';
@@ -74,12 +78,15 @@ if ((int) $count->fetchColumn() >= REGISTER_MAX_PER_HOUR) {
     jsonError('Terlalu banyak pendaftaran dari alamat ini. Coba lagi nanti.', 429);
 }
 
-// Cek username/email sudah dipakai
-$exists = $pdo->prepare('SELECT username, email FROM users WHERE username = ? OR email = ?');
-$exists->execute([$username, $email]);
+// Cek username/email sudah dipakai (username login lama ikut diperiksa)
+$exists = $pdo->prepare(
+    'SELECT username, username_unik, email FROM users
+      WHERE username = ? OR username_unik = ? OR email = ?'
+);
+$exists->execute([$usernameUnik, $usernameUnik, $email]);
 foreach ($exists->fetchAll() as $row) {
-    if ($row['username'] === $username) {
-        $errors['username'] = 'Username sudah dipakai';
+    if ($row['username'] === $usernameUnik || $row['username_unik'] === $usernameUnik) {
+        $errors['username_unik'] = 'Username unik sudah dipakai';
     }
     if ($row['email'] === $email) {
         $errors['email'] = 'Email sudah terdaftar';
@@ -91,23 +98,25 @@ if ($errors !== []) {
 
 try {
     $insert = $pdo->prepare(
-        "INSERT INTO users (full_name, username, email, password_hash, role)
-         VALUES (?, ?, ?, ?, 'pemilih')"
+        'INSERT INTO users (full_name, username, username_unik, email, password_hash, role)
+         VALUES (?, ?, ?, ?, ?, ?)'
     );
-    $insert->execute([$fullName, $username, $email, hashPassword($password)]);
+    $insert->execute([$fullName, $usernameUnik, $usernameUnik, $email, hashPassword($password), $role]);
 } catch (PDOException $e) {
-    // Dua pendaftaran bersamaan dengan username/email sama: UNIQUE di database menolak yang kedua
+    // Dua pendaftaran bersamaan dengan data sama: UNIQUE di database menolak yang kedua
     if ($e->getCode() === '23000') {
-        jsonError('Username atau email sudah dipakai', 422);
+        jsonError('Username unik atau email sudah dipakai', 422);
     }
     throw $e;
 }
 
 $newId = (int) $pdo->lastInsertId();
-writeAuditLog($pdo, $newId, 'register', 'user', $newId, 'Registrasi pemilih baru');
+writeAuditLog($pdo, $newId, 'register', 'user', $newId, 'Registrasi ' . $role . ' baru');
 
 jsonSuccess(
-    'Registrasi berhasil. Silakan login. Hak memilih akan diberikan oleh admin.',
-    ['id' => $newId, 'username' => $username],
+    $role === 'admin'
+        ? 'Registrasi berhasil. Silakan login untuk membuat dan mengelola pemilihan.'
+        : 'Registrasi berhasil. Silakan login. Hak memilih akan diberikan oleh admin pemilihan.',
+    ['id' => $newId, 'username_unik' => $usernameUnik, 'role' => $role],
     201
 );

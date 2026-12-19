@@ -15,7 +15,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../../includes/auth.php';
 
 requireMethod('GET');
-requireAuth('admin');
+$admin = requireAuth('admin');
 
 $electionId = queryInt('election_id');
 if ($electionId === null) {
@@ -24,8 +24,8 @@ if ($electionId === null) {
 
 $pdo = getDatabaseConnection();
 
-$stmt = $pdo->prepare('SELECT id, election_name, status, start_date, end_date FROM elections WHERE id = ?');
-$stmt->execute([$electionId]);
+$stmt = $pdo->prepare('SELECT id, election_name, status, start_date, end_date FROM elections WHERE id = ? AND created_by = ?');
+$stmt->execute([$electionId, $admin['id']]);
 $election = $stmt->fetch();
 
 if ($election === false) {

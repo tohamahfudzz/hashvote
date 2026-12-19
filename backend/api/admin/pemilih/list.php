@@ -2,15 +2,15 @@
 /**
  * HashVote - backend/api/admin/pemilih/list.php
  *
- * GET ?election_id=1 -> untuk halaman pengelolaan pemilih (hanya admin):
- *   data.voters    : pemilih yang SUDAH berhak di pemilihan ini,
- *                    beserta has_voted (sudah/belum memberikan suara)
- *   data.available : akun pemilih aktif yang BELUM terdaftar di pemilihan ini
- *                    (kandidat untuk ditambahkan lewat assign.php)
- *   data.editable  : false jika pemilihan sudah selesai
+ * GET ?election_id=1 -> untuk halaman pengelolaan pemilih (hanya admin
+ * pemilik pemilihan):
+ *   data.voters     : pemilih yang sudah berhak di pemilihan ini
+ *   data.editable   : true hanya saat draft (daftar terkunci setelah diaktifkan)
+ *   data.voter_list : total, fingerprint, locked_hash, intact
  *
- * Yang ditampilkan hanya APAKAH seseorang sudah memilih, tidak pernah
- * pilihannya (data itu tidak tersimpan terhubung dengan identitas).
+ * has_voted per pemilih bernilai null selama pemilihan berlangsung, agar admin
+ * tidak bisa mengaitkan seseorang dengan waktu ia memilih. Pencarian akun untuk
+ * diundang memakai search.php dan invite.php.
  */
 
 declare(strict_types=1);
@@ -18,7 +18,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../../includes/auth.php';
 
 requireMethod('GET');
-requireAuth('admin');
+$admin = requireAuth('admin');
 
 $electionId = queryInt('election_id');
 if ($electionId === null) {
@@ -27,48 +27,33 @@ if ($electionId === null) {
 
 $pdo = getDatabaseConnection();
 
-$stmt = $pdo->prepare('SELECT id, election_name, status, start_date, end_date FROM elections WHERE id = ?');
-$stmt->execute([$electionId]);
+$stmt = $pdo->prepare('SELECT id, election_name, status, start_date, end_date, voter_list_hash FROM elections WHERE id = ? AND created_by = ?');
+$stmt->execute([$electionId, $admin['id']]);
 $election = $stmt->fetch();
 if ($election === false) {
     jsonError('Pemilihan tidak ditemukan', 404);
 }
 
 $stmt = $pdo->prepare(
-    'SELECT u.id, u.full_name, u.username, u.email, ev.has_voted
+    'SELECT u.id, u.full_name, u.username_unik, ev.has_voted
        FROM election_voters ev
        JOIN users u ON u.id = ev.user_id
       WHERE ev.election_id = ?
       ORDER BY u.full_name ASC'
 );
 $stmt->execute([$electionId]);
+
+$phase       = electionPhase($election);
+$hideVoted   = $phase === 'berlangsung';
+$fingerprint = voterListFingerprint($pdo, $electionId);
+
 $voters = array_map(static fn (array $u): array => [
-    'id'        => (int) $u['id'],
-    'full_name' => $u['full_name'],
-    'username'  => $u['username'],
-    'email'     => $u['email'],
-    'has_voted' => (int) $u['has_voted'] === 1,
+    'id'            => (int) $u['id'],
+    'full_name'     => $u['full_name'],
+    'username_unik' => $u['username_unik'],
+    // Selama pemilihan berlangsung admin tidak boleh tahu siapa yang sudah memilih
+    'has_voted'     => $hideVoted ? null : (int) $u['has_voted'] === 1,
 ], $stmt->fetchAll());
-
-$stmt = $pdo->prepare(
-    "SELECT u.id, u.full_name, u.username, u.email
-       FROM users u
-      WHERE u.role = 'pemilih' AND u.is_active = 1
-        AND NOT EXISTS (
-              SELECT 1 FROM election_voters ev
-               WHERE ev.election_id = ? AND ev.user_id = u.id
-            )
-      ORDER BY u.full_name ASC"
-);
-$stmt->execute([$electionId]);
-$available = array_map(static fn (array $u): array => [
-    'id'        => (int) $u['id'],
-    'full_name' => $u['full_name'],
-    'username'  => $u['username'],
-    'email'     => $u['email'],
-], $stmt->fetchAll());
-
-$phase = electionPhase($election);
 
 jsonSuccess('Daftar pemilih', [
     'election' => [
@@ -76,7 +61,12 @@ jsonSuccess('Daftar pemilih', [
         'election_name' => $election['election_name'],
         'phase'         => $phase,
     ],
-    'editable'  => $phase !== 'selesai',
-    'voters'    => $voters,
-    'available' => $available,
+    'editable'   => $phase === 'draft',
+    'voter_list' => [
+        'total'       => count($voters),
+        'fingerprint' => $fingerprint,
+        'locked_hash' => $election['voter_list_hash'],
+        'intact'      => voterListIntact($election['voter_list_hash'], $fingerprint),
+    ],
+    'voters'     => $voters,
 ]);

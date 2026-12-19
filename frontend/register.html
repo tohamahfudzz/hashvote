@@ -26,10 +26,25 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" class="form-control" id="username" name="username" autocomplete="username" required>
-                        <div class="invalid-feedback" data-error-for="username"></div>
-                    </div>
+    <label for="username_unik" class="form-label">Username unik</label>
+    <input type="text" class="form-control" id="username_unik" name="username_unik" autocomplete="username" maxlength="30" required>
+    <div class="invalid-feedback" data-error-for="username_unik"></div>
+    <div class="form-text">5-30 karakter: huruf kecil, angka, dan underscore. Dipakai untuk login dan agar admin dapat mengundang Anda.</div>
+</div>
+
+<div class="mb-3">
+    <span class="form-label d-block">Daftar sebagai</span>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="role" id="role-pemilih" value="pemilih" checked>
+        <label class="form-check-label" for="role-pemilih">Pemilih (diundang ke pemilihan)</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="role" id="role-admin" value="admin">
+        <label class="form-check-label" for="role-admin">Admin (membuat dan mengelola pemilihan sendiri)</label>
+    </div>
+    <div class="invalid-feedback d-block" data-error-for="role"></div>
+    <div class="form-text">Pilihan ini tidak bisa diubah setelah mendaftar.</div>
+</div>
 
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>

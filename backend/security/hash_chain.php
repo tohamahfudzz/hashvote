@@ -28,16 +28,24 @@ require_once __DIR__ . '/hash.php';
 /**
  * Membuat payload suara dalam format JSON yang konsisten.
  */
-function buildVotePayload(int $voteId, int $electionId, int $candidateId, int $sequence): string
+function buildVotePayload(int $voteId, int $electionId, int $candidateId, int $sequence, ?string $nonce = null): string
 {
-    return canonicalJson([
+    $data = [
         'vote_id'      => $voteId,
         'election_id'  => $electionId,
         'candidate_id' => $candidateId,
         'sequence'     => $sequence,
-    ]);
-}
+    ];
 
+    // Nonce acak per suara: tanpa ini isi payload hanya punya sedikit kemungkinan
+    // sehingga pilihan bisa ditebak dari record_hash. Suara lama (nonce NULL)
+    // tetap diverifikasi dengan format lama.
+    if ($nonce !== null) {
+        $data['nonce'] = $nonce;
+    }
+
+    return canonicalJson($data);
+}
 /**
  * Menghitung hash catatan: SHA256(payload + previous_hash).
  */
@@ -71,7 +79,7 @@ function createChainHead(PDO $pdo, int $electionId): void
  *
  * @return array{sequence_no:int, previous_hash:string, record_hash:string}
  */
-function appendVoteToChain(PDO $pdo, int $voteId, int $electionId, int $candidateId): array
+function appendVoteToChain(PDO $pdo, int $voteId, int $electionId, int $candidateId, ?string $nonce = null): array
 {
     if (!$pdo->inTransaction()) {
         throw new LogicException('appendVoteToChain harus dipanggil di dalam transaksi');
@@ -103,7 +111,7 @@ function appendVoteToChain(PDO $pdo, int $voteId, int $electionId, int $candidat
 
     $sequence     = (int) $head['last_sequence'] + 1;
     $previousHash = (string) $head['last_hash'];
-    $payload      = buildVotePayload($voteId, $electionId, $candidateId, $sequence);
+    $payload      = buildVotePayload($voteId, $electionId, $candidateId, $sequence, $nonce);
     $recordHash   = computeRecordHash($payload, $previousHash);
 
     $insert = $pdo->prepare(
@@ -147,8 +155,9 @@ function verifyVoteChain(PDO $pdo, int $electionId): array
 
     $stmt = $pdo->prepare(
         'SELECT c.sequence_no, c.vote_id, c.payload, c.previous_hash, c.record_hash,
-                v.election_id AS vote_election_id, v.candidate_id AS vote_candidate_id
-           FROM vote_hash_chain c
+        v.election_id AS vote_election_id, v.candidate_id AS vote_candidate_id,
+        v.nonce AS vote_nonce
+   FROM vote_hash_chain c
            LEFT JOIN votes v ON v.id = c.vote_id
           WHERE c.election_id = ?
           ORDER BY c.sequence_no ASC'
@@ -194,6 +203,7 @@ function verifyVoteChain(PDO $pdo, int $electionId): array
                 || (int) ($payload['election_id'] ?? -1)  !== (int) $row['vote_election_id']
                 || (int) ($payload['candidate_id'] ?? -1) !== (int) $row['vote_candidate_id']
                 || (int) ($payload['sequence'] ?? -1)     !== $sequence
+                || ($payload['nonce'] ?? null)            !== $row['vote_nonce']
             ) {
                 $errors[] = chainError($sequence, 'Isi payload tidak sama dengan data suara (suara diubah)');
             }

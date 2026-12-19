@@ -87,6 +87,21 @@ function validateUsername(string $username): ?string
     return null;
 }
 
+
+/**
+ * Username unik (ID publik, mirip username Telegram): 5-30 karakter huruf
+ * kecil, angka, underscore. Panggil setelah strtolower().
+ */
+function validateUsernameUnik(string $username): ?string
+{
+    if (preg_match('/^[a-z0-9_]{5,30}$/', $username) !== 1) {
+        return 'Username unik 5-30 karakter: huruf kecil, angka, dan underscore';
+    }
+
+    return null;
+}
+
+
 function validateEmail(string $email): ?string
 {
     if (strlen($email) > 150 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {

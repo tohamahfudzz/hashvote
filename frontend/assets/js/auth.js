@@ -1,9 +1,10 @@
+
 /**
  * HashVote - frontend/assets/js/auth.js
  *
  * Logika autentikasi di sisi frontend: halaman login, registrasi,
  * pengecekan sesi, dan logout. Halaman dikenali lewat atribut
- * data-page pada <body>.
+ * data-page pada body.
  *
  * Catatan: frontend hanya mengarahkan halaman. Hak akses tetap
  * diperiksa oleh backend pada setiap endpoint.
@@ -92,9 +93,12 @@ function showFieldErrors(form, errors) {
     Object.keys(errors).forEach((field) => {
         const input = form.elements.namedItem(field);
         const errorEl = form.querySelector('[data-error-for="' + field + '"]');
-        if (input) {
+
+        if (input && input.classList) {
+            // radio (role) berupa RadioNodeList, tanpa classList
             input.classList.add("is-invalid");
         }
+
         if (errorEl) {
             errorEl.textContent = errors[field];
         }
@@ -116,6 +120,11 @@ function setBusy(button, busy) {
 
 function fieldValue(form, name) {
     const input = form.elements.namedItem(name);
+    return input ? String(input.value) : "";
+}
+
+function checkedValue(form, name) {
+    const input = form.querySelector('input[name="' + name + '"]:checked');
     return input ? String(input.value) : "";
 }
 
@@ -164,7 +173,8 @@ async function handleRegisterSubmit(event) {
 
     const result = await apiPost("auth/register.php", {
         full_name: fieldValue(form, "full_name").trim(),
-        username: fieldValue(form, "username").trim(),
+        username_unik: fieldValue(form, "username_unik").trim(),
+        role: checkedValue(form, "role"),
         email: fieldValue(form, "email").trim(),
         password: fieldValue(form, "password"),
         password_confirm: fieldValue(form, "password_confirm"),

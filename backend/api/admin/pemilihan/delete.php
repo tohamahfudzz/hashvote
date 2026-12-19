@@ -31,8 +31,8 @@ $pdo = getDatabaseConnection();
 $pdo->beginTransaction();
 
 try {
-    $stmt = $pdo->prepare('SELECT election_name FROM elections WHERE id = ? FOR UPDATE');
-    $stmt->execute([$electionId]);
+    $stmt = $pdo->prepare('SELECT election_name FROM elections WHERE id = ? AND created_by = ? FOR UPDATE');
+    $stmt->execute([$electionId, $admin['id']]);
     $election = $stmt->fetch();
 
     if ($election === false) {

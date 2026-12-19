@@ -1,0 +1,19 @@
+# HashVote - proteksi root proyek (Apache + mod_rewrite, mis. XAMPP).
+# Yang boleh dibuka browser hanya frontend/ dan backend/api/*.php.
+# Syarat: AllowOverride All pada folder ini (default XAMPP untuk htdocs).
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Berkas/folder tersembunyi: .git, .gitignore, .env, dst.
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # 2. Folder internal.
+    RewriteRule ^(database|docs|graphify-out|node_modules)(/|$) - [F,L]
+
+    # 3. backend/: hanya api/ yang boleh diakses (config, includes, security, uploads ditutup).
+    RewriteRule ^backend/(?!api/) - [F,L]
+
+    # 4. Jenis berkas yang tidak pernah perlu dibuka lewat web.
+    RewriteRule \.(sql|md|py|zip|log|bak|sh|lock|dist)$ - [F,L,NC]
+</IfModule>

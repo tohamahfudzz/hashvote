@@ -13,7 +13,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../../includes/auth.php';
 
 requireMethod('GET');
-requireAuth('admin');
+$admin = requireAuth('admin');
 
 $electionId = queryInt('id');
 if ($electionId === null) {
@@ -25,9 +25,9 @@ $pdo = getDatabaseConnection();
 $stmt = $pdo->prepare(
     'SELECT id, election_name, description, start_date, end_date, status,
             result_published, created_by, created_at, updated_at
-       FROM elections WHERE id = ?'
+       FROM elections WHERE id = ? AND created_by = ?'
 );
-$stmt->execute([$electionId]);
+$stmt->execute([$electionId, $admin['id']]);
 $election = $stmt->fetch();
 
 if ($election === false) {

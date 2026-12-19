@@ -14,7 +14,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../../includes/auth.php';
 
 requireMethod('GET');
-requireAuth('admin');
+$admin = requireAuth('admin');
 $pdo = getDatabaseConnection();
 
 $sql = 'SELECT e.id, e.election_name, e.description, e.start_date, e.end_date,
@@ -24,14 +24,15 @@ $sql = 'SELECT e.id, e.election_name, e.description, e.start_date, e.end_date,
                (SELECT COUNT(*) FROM election_voters ev
                  WHERE ev.election_id = e.id AND ev.has_voted = 1) AS voted_count
           FROM elections e';
-$params = [];
+$sql .= ' WHERE e.created_by = ?';
+$params = [$admin['id']];
 
 if (isset($_GET['status'])) {
     $status = $_GET['status'];
     if (!is_string($status) || !in_array($status, ['draft', 'active', 'closed'], true)) {
         jsonError('Filter status tidak valid', 422, ['status' => 'Harus draft, active, atau closed']);
     }
-    $sql .= ' WHERE e.status = ?';
+    $sql .= ' AND e.status = ?';
     $params[] = $status;
 }
 

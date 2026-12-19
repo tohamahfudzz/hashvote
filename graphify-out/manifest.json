@@ -1,0 +1,335 @@
+{
+  "backend/api/admin/audit/history.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "5a73af60ff39920adf88467edeb18ed1",
+    "semantic_hash": "5a73af60ff39920adf88467edeb18ed1"
+  },
+  "backend/api/admin/audit/verify.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "5ab1b6699c95d677bf0b0dae53d272ae",
+    "semantic_hash": "5ab1b6699c95d677bf0b0dae53d272ae"
+  },
+  "backend/api/admin/hasil/list.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "688c1586155e6349881a01e39756fd4a",
+    "semantic_hash": "688c1586155e6349881a01e39756fd4a"
+  },
+  "backend/api/admin/kandidat/create.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "42ea579cb5019c976bbfce6e39d22196",
+    "semantic_hash": "42ea579cb5019c976bbfce6e39d22196"
+  },
+  "backend/api/admin/kandidat/delete.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "8f20201faa2f3d841162cdb6f8499e32",
+    "semantic_hash": "8f20201faa2f3d841162cdb6f8499e32"
+  },
+  "backend/api/admin/kandidat/list.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "b4d9135a724e942d9cef6f11746cd4bf",
+    "semantic_hash": "b4d9135a724e942d9cef6f11746cd4bf"
+  },
+  "backend/api/admin/kandidat/update.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "77888c9c98264a7fa1770458c7c924a1",
+    "semantic_hash": "77888c9c98264a7fa1770458c7c924a1"
+  },
+  "backend/api/admin/pemilih/assign.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "7875f67ac6c29768d33111ebe629a876",
+    "semantic_hash": "7875f67ac6c29768d33111ebe629a876"
+  },
+  "backend/api/admin/pemilih/list.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "817a283a943ab4193765688636233740",
+    "semantic_hash": "817a283a943ab4193765688636233740"
+  },
+  "backend/api/admin/pemilihan/create.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "a0834ef35d175297c985ca8e2997a335",
+    "semantic_hash": "a0834ef35d175297c985ca8e2997a335"
+  },
+  "backend/api/admin/pemilihan/delete.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "82bbde850d513733153de4b258ce34d3",
+    "semantic_hash": "82bbde850d513733153de4b258ce34d3"
+  },
+  "backend/api/admin/pemilihan/detail.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "1d3299752b12f71a3a7b9ea21d090e85",
+    "semantic_hash": "1d3299752b12f71a3a7b9ea21d090e85"
+  },
+  "backend/api/admin/pemilihan/list.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "cfd24f750bde93e4521c8e0c669a6fed",
+    "semantic_hash": "cfd24f750bde93e4521c8e0c669a6fed"
+  },
+  "backend/api/admin/pemilihan/update.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "b9f17402a431d0253b9b97991c439169",
+    "semantic_hash": "b9f17402a431d0253b9b97991c439169"
+  },
+  "backend/api/auth/login.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "6388fdbea64adb0f6d1d36397032e84d",
+    "semantic_hash": "6388fdbea64adb0f6d1d36397032e84d"
+  },
+  "backend/api/auth/logout.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "a4fd1214eb4e2ab6f5014d3d7009a9e8",
+    "semantic_hash": "a4fd1214eb4e2ab6f5014d3d7009a9e8"
+  },
+  "backend/api/auth/register.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "7536388101596cfb30d28dcdc457f369",
+    "semantic_hash": "7536388101596cfb30d28dcdc457f369"
+  },
+  "backend/api/pemilih/hasil/list.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "5e9c13a544188586d91f1a5529874cbc",
+    "semantic_hash": "5e9c13a544188586d91f1a5529874cbc"
+  },
+  "backend/api/pemilih/pemilihan/list.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "701571618a4932eb1c552a38d43214b0",
+    "semantic_hash": "701571618a4932eb1c552a38d43214b0"
+  },
+  "backend/api/pemilih/voting/status.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "6ad381a18d3d7ab140949aa393250711",
+    "semantic_hash": "6ad381a18d3d7ab140949aa393250711"
+  },
+  "backend/api/pemilih/voting/submit.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "cc0ce7212fa121822ef2ccb3d35bad29",
+    "semantic_hash": "cc0ce7212fa121822ef2ccb3d35bad29"
+  },
+  "backend/config/app.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "aa70d969a56c926f8b97993c9aa7b29c",
+    "semantic_hash": "aa70d969a56c926f8b97993c9aa7b29c"
+  },
+  "backend/config/database.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "13187ac0ef2f655beea3853a9783d3cb",
+    "semantic_hash": "13187ac0ef2f655beea3853a9783d3cb"
+  },
+  "backend/includes/auth.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "31df821cf4387a860489c2b52bf40f78",
+    "semantic_hash": "31df821cf4387a860489c2b52bf40f78"
+  },
+  "backend/includes/helpers.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "9c41319bfa002feca8d1e38b071fe171",
+    "semantic_hash": "9c41319bfa002feca8d1e38b071fe171"
+  },
+  "backend/includes/response.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "650c89bd3d3b50eca6e798bf0204d1ac",
+    "semantic_hash": "650c89bd3d3b50eca6e798bf0204d1ac"
+  },
+  "backend/includes/validation.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "bba41b940d8e2abe64a27ac86d462abb",
+    "semantic_hash": "bba41b940d8e2abe64a27ac86d462abb"
+  },
+  "backend/security/hash.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "d7a0a2d2e47fa24ce75df23ff2024c54",
+    "semantic_hash": "d7a0a2d2e47fa24ce75df23ff2024c54"
+  },
+  "backend/security/hash_chain.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "f8c936f829afbbf3d724772badad0b20",
+    "semantic_hash": "f8c936f829afbbf3d724772badad0b20"
+  },
+  "backend/security/password.php": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "717d067d8e29c7744455f2ae2ae076eb",
+    "semantic_hash": "717d067d8e29c7744455f2ae2ae076eb"
+  },
+  "folder.py": {
+    "mtime": 1797421311.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "dd53eb93f9220da77a3dd8f03e3acdfd",
+    "semantic_hash": "dd53eb93f9220da77a3dd8f03e3acdfd"
+  },
+  "frontend/assets/css/admin-dashboard.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "2ef2d855e3fb9d677e98e807a9d8a4b3",
+    "semantic_hash": "2ef2d855e3fb9d677e98e807a9d8a4b3",
+    "ast_empty": true
+  },
+  "frontend/assets/css/audit.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "5094fa35a7521db3c74e10f9579b128f",
+    "semantic_hash": "5094fa35a7521db3c74e10f9579b128f",
+    "ast_empty": true
+  },
+  "frontend/assets/css/auth.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "90766369c089952c6956a61936da92c4",
+    "semantic_hash": "90766369c089952c6956a61936da92c4",
+    "ast_empty": true
+  },
+  "frontend/assets/css/hasil.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "a1b5232fa3c1e630e52cc5e50e440b45",
+    "semantic_hash": "a1b5232fa3c1e630e52cc5e50e440b45",
+    "ast_empty": true
+  },
+  "frontend/assets/css/kandidat.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "b19a2493e103924bb764c5154b608085",
+    "semantic_hash": "b19a2493e103924bb764c5154b608085",
+    "ast_empty": true
+  },
+  "frontend/assets/css/pemilih.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "2d84adef54c493c943aef45fe15b2a05",
+    "semantic_hash": "2d84adef54c493c943aef45fe15b2a05",
+    "ast_empty": true
+  },
+  "frontend/assets/css/pemilihan.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "d6a7d2258b28a55f13cfc2c11808e563",
+    "semantic_hash": "d6a7d2258b28a55f13cfc2c11808e563",
+    "ast_empty": true
+  },
+  "frontend/assets/css/style.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "ae83c8eb1e0f1934fd1984ef6adb68a1",
+    "semantic_hash": "ae83c8eb1e0f1934fd1984ef6adb68a1",
+    "ast_empty": true
+  },
+  "frontend/assets/css/voting.css": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "0f2fcc3bf3fd248737af6a20cd80178d",
+    "semantic_hash": "0f2fcc3bf3fd248737af6a20cd80178d",
+    "ast_empty": true
+  },
+  "frontend/assets/js/admin/audit.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "983613a08a89c49026f0d048e03bb7fe",
+    "semantic_hash": "983613a08a89c49026f0d048e03bb7fe"
+  },
+  "frontend/assets/js/admin/dashboard.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "7fb3dec68424faa9a1496eebdf91027a",
+    "semantic_hash": "7fb3dec68424faa9a1496eebdf91027a"
+  },
+  "frontend/assets/js/admin/hasil.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "a15f893272c7082ceb2b63c8132d8c91",
+    "semantic_hash": "a15f893272c7082ceb2b63c8132d8c91"
+  },
+  "frontend/assets/js/admin/kandidat.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "b429353707e1853a4afc799f0050936c",
+    "semantic_hash": "b429353707e1853a4afc799f0050936c"
+  },
+  "frontend/assets/js/admin/pemilih.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "b61037bb2b0530205b13e31bbca8d47e",
+    "semantic_hash": "b61037bb2b0530205b13e31bbca8d47e"
+  },
+  "frontend/assets/js/admin/pemilihan-detail.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "c4cdaf3145d15a73f441d7a52fb77808",
+    "semantic_hash": "c4cdaf3145d15a73f441d7a52fb77808"
+  },
+  "frontend/assets/js/admin/pemilihan.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "928936132551e8e11f687553c1406863",
+    "semantic_hash": "928936132551e8e11f687553c1406863"
+  },
+  "frontend/assets/js/api.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1240797,
+    "ast_hash": "7b3d08778e40ec7e1e7fe5b79884df92",
+    "semantic_hash": "7b3d08778e40ec7e1e7fe5b79884df92"
+  },
+  "frontend/assets/js/auth.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1397376,
+    "ast_hash": "59e9f332ffbc3c23418f70853fb41298",
+    "semantic_hash": "59e9f332ffbc3c23418f70853fb41298"
+  },
+  "frontend/assets/js/pemilih/dashboard.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1397376,
+    "ast_hash": "154b0f8d76d7061593c919fff2711f50",
+    "semantic_hash": "154b0f8d76d7061593c919fff2711f50"
+  },
+  "frontend/assets/js/pemilih/hasil.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1397376,
+    "ast_hash": "1d72620b905375fb5bf028378999b0f9",
+    "semantic_hash": "1d72620b905375fb5bf028378999b0f9"
+  },
+  "frontend/assets/js/pemilih/pemilihan.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1397376,
+    "ast_hash": "62e18ba11e623b4d9aa3cad0b5634d0b",
+    "semantic_hash": "62e18ba11e623b4d9aa3cad0b5634d0b"
+  },
+  "frontend/assets/js/pemilih/status-voting.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1397376,
+    "ast_hash": "ecd575d98dabe5fd64289e1730805609",
+    "semantic_hash": "ecd575d98dabe5fd64289e1730805609"
+  },
+  "frontend/assets/js/pemilih/voting.js": {
+    "mtime": 1797427965.0,
+    "seen": 1797473704.1397376,
+    "ast_hash": "5ad40f1bf0563def6be039b2d94c2476",
+    "semantic_hash": "5ad40f1bf0563def6be039b2d94c2476"
+  }
+}

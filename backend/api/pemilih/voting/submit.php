@@ -122,12 +122,14 @@ function castVote(PDO $pdo, int $userId, int $electionId, int $candidateId): voi
         }
 
         // 4. Simpan suara - perhatikan: TIDAK ada user_id
-        $stmt = $pdo->prepare('INSERT INTO votes (election_id, candidate_id) VALUES (?, ?)');
-        $stmt->execute([$electionId, $candidateId]);
+       // Nonce acak (hanya di server) agar hash suara tidak bisa ditebak ke kandidat
+        $nonce = bin2hex(random_bytes(32));
+        $stmt  = $pdo->prepare('INSERT INTO votes (election_id, candidate_id, nonce) VALUES (?, ?, ?)');
+        $stmt->execute([$electionId, $candidateId, $nonce]);
         $voteId = (int) $pdo->lastInsertId();
 
         // 5. SHA-256 + hash chaining
-        appendVoteToChain($pdo, $voteId, $electionId, $candidateId);
+        appendVoteToChain($pdo, $voteId, $electionId, $candidateId, $nonce);
 
         // 6. Hak suara terpakai
         $stmt = $pdo->prepare('UPDATE election_voters SET has_voted = 1 WHERE id = ?');

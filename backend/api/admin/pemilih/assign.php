@@ -1,20 +1,19 @@
+
 <?php
 /**
  * HashVote - backend/api/admin/pemilih/assign.php
  *
- * POST -> admin memberi atau mencabut hak memilih (solusi issue #1:
- *         hanya pemilih yang terdaftar di sini yang boleh voting).
+ * POST -> admin mencabut hak memilih.
  *
  * Body JSON:
  *   election_id : ID pemilihan
- *   action      : "add" atau "remove"
+ *   action      : "remove"
  *   user_ids    : daftar ID pengguna (1-500 ID)
  *
  * Aturan:
- *  - add    : hanya akun berperan 'pemilih' yang aktif; yang sudah terdaftar dilewati.
- *  - remove : hanya yang BELUM memberikan suara; yang sudah memilih tidak
- *             dicabut (hak suaranya sudah terpakai).
- *  - Pemilihan yang sudah selesai tidak bisa diubah daftar pemilihnya.
+ *  - remove : hanya pemilih yang BELUM memberikan suara.
+ *  - Daftar pemilih terkunci begitu pemilihan diaktifkan
+ *    (hanya draft yang bisa diubah).
  *
  * Respons memuat jumlah per kategori agar frontend bisa menampilkan ringkasan.
  */
@@ -35,14 +34,19 @@ $action     = inputString($input, 'action');
 $rawIds     = $input['user_ids'] ?? null;
 
 $errors = [];
+
 if ($electionId === null) {
     $errors['election_id'] = 'ID pemilihan tidak valid';
 }
-if (!in_array($action, ['add', 'remove'], true)) {
-    $errors['action'] = 'Harus "add" atau "remove"';
+
+if ($action !== 'remove') {
+    // Menambah pemilih dilakukan melalui invite.php
+    // berdasarkan username_unik.
+    $errors['action'] = 'Hanya "remove" yang didukung. Untuk menambah pemilih gunakan invite.php';
 }
 
 $userIds = [];
+
 if (!is_array($rawIds) || $rawIds === [] || !array_is_list($rawIds)) {
     $errors['user_ids'] = 'Harus berupa daftar ID, minimal 1';
 } elseif (count($rawIds) > ASSIGN_MAX_USERS) {
@@ -50,14 +54,18 @@ if (!is_array($rawIds) || $rawIds === [] || !array_is_list($rawIds)) {
 } else {
     foreach ($rawIds as $id) {
         $valid = toPositiveInt($id);
+
         if ($valid === null) {
             $errors['user_ids'] = 'Semua ID harus bilangan bulat positif';
             break;
         }
-        $userIds[$valid] = $valid; // hilangkan duplikat
+
+        $userIds[$valid] = $valid;
     }
+
     $userIds = array_values($userIds);
 }
+
 if ($errors !== []) {
     jsonError('Data tidak valid', 422, $errors);
 }
@@ -66,84 +74,75 @@ $pdo = getDatabaseConnection();
 $pdo->beginTransaction();
 
 try {
-    $election = lockElection($pdo, $electionId);
+    $election = lockElection($pdo, $electionId, $admin['id']);
+
     if ($election === null) {
         $pdo->rollBack();
         jsonError('Pemilihan tidak ditemukan', 404);
     }
-    if (electionPhase($election) === 'selesai') {
+
+    // Hanya pemilihan berstatus draft yang boleh diubah.
+    if (electionPhase($election) !== 'draft') {
         $pdo->rollBack();
-        jsonError('Pemilihan sudah selesai; daftar pemilih tidak bisa diubah', 409);
+        jsonError('Daftar pemilih terkunci setelah pemilihan diaktifkan', 409);
     }
 
-    // Placeholder dibuat dari jumlah ID yang sudah divalidasi sebagai bilangan bulat
     $marks = implode(',', array_fill(0, count($userIds), '?'));
 
-    if ($action === 'add') {
-        // Akun yang valid: ada, berperan pemilih, aktif
-        $stmt = $pdo->prepare("SELECT id FROM users WHERE role = 'pemilih' AND is_active = 1 AND id IN ($marks)");
-        $stmt->execute($userIds);
-        $validIds = array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+    // Hapus hanya pemilih yang belum memberikan suara.
+    $stmt = $pdo->prepare(
+        "DELETE FROM election_voters
+          WHERE election_id = ?
+            AND has_voted = 0
+            AND user_id IN ($marks)"
+    );
 
-        // Yang sudah terdaftar
-        $stmt = $pdo->prepare("SELECT user_id FROM election_voters WHERE election_id = ? AND user_id IN ($marks)");
-        $stmt->execute([$electionId, ...$userIds]);
-        $existing = array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+    $stmt->execute([$electionId, ...$userIds]);
+    $removed = $stmt->rowCount();
 
-        $toAdd = array_values(array_diff($validIds, $existing));
+    // Hitung pemilih yang sudah memberikan suara.
+    $stmt = $pdo->prepare(
+        "SELECT COUNT(*)
+           FROM election_voters
+          WHERE election_id = ?
+            AND has_voted = 1
+            AND user_id IN ($marks)"
+    );
 
-        $insert = $pdo->prepare('INSERT INTO election_voters (election_id, user_id, assigned_by) VALUES (?, ?, ?)');
-        foreach ($toAdd as $userId) {
-            $insert->execute([$electionId, $userId, $admin['id']]);
-        }
+    $stmt->execute([$electionId, ...$userIds]);
+    $alreadyVoted = (int) $stmt->fetchColumn();
 
-        $result = [
-            'requested'       => count($userIds),
-            'added'           => count($toAdd),
-            'already_assigned' => count(array_intersect($validIds, $existing)),
-            'invalid'         => count($userIds) - count($validIds),
-        ];
-        $logAction = 'voter_assign';
-    } else {
-        // Hapus hanya yang belum memilih. Kondisi has_voted = 0 dievaluasi saat
-        // penghapusan, jadi suara yang sedang diproses tidak bisa terlewat.
-        $stmt = $pdo->prepare(
-            "DELETE FROM election_voters
-              WHERE election_id = ? AND has_voted = 0 AND user_id IN ($marks)"
-        );
-        $stmt->execute([$electionId, ...$userIds]);
-        $removed = $stmt->rowCount();
+    $result = [
+        'requested'      => count($userIds),
+        'removed'        => $removed,
+        'skipped_voted'  => $alreadyVoted,
+        'not_registered' => count($userIds) - $removed - $alreadyVoted,
+    ];
 
-        $stmt = $pdo->prepare("SELECT COUNT(*) FROM election_voters WHERE election_id = ? AND has_voted = 1 AND user_id IN ($marks)");
-        $stmt->execute([$electionId, ...$userIds]);
-        $alreadyVoted = (int) $stmt->fetchColumn();
-
-        $result = [
-            'requested'     => count($userIds),
-            'removed'       => $removed,
-            'skipped_voted' => $alreadyVoted,
-            'not_registered' => count($userIds) - $removed - $alreadyVoted,
-        ];
-        $logAction = 'voter_remove';
-    }
+    $logAction = 'voter_remove';
 
     $pdo->commit();
+
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
+
     throw $e;
 }
 
-$changed = $action === 'add' ? $result['added'] : $result['removed'];
+$changed = $result['removed'];
+
 writeAuditLog(
-    $pdo, $admin['id'], $logAction, 'election', $electionId,
-    ($action === 'add' ? "Mendaftarkan $changed pemilih" : "Mencabut hak $changed pemilih") . ' pada pemilihan ' . $electionId
+    $pdo,
+    $admin['id'],
+    $logAction,
+    'election',
+    $electionId,
+    "Mencabut hak $changed pemilih pada pemilihan " . $electionId
 );
 
 jsonSuccess(
-    $action === 'add'
-        ? "Selesai: $changed pemilih didaftarkan"
-        : "Selesai: $changed pemilih dicabut hak memilihnya",
+    "Selesai: $changed pemilih dicabut hak memilihnya",
     $result
 );

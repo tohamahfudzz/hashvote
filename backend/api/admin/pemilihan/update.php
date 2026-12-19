@@ -53,8 +53,8 @@ $pdo->beginTransaction();
 
 try {
     // Kunci baris pemilihan selama pembaruan
-    $stmt = $pdo->prepare('SELECT * FROM elections WHERE id = ? FOR UPDATE');
-    $stmt->execute([$electionId]);
+    $stmt = $pdo->prepare('SELECT * FROM elections WHERE id = ? AND created_by = ? FOR UPDATE');
+    $stmt->execute([$electionId, $admin['id']]);
     $current = $stmt->fetch();
     if ($current === false) {
         throw new ElectionUpdateRejected('Pemilihan tidak ditemukan', 404);
@@ -138,6 +138,8 @@ try {
                 if (strtotime($new['end_date']) <= time()) {
                     throw new ElectionUpdateRejected('Tanggal berakhir sudah lewat; ubah tanggal terlebih dahulu', 409);
                 }
+                // Daftar pemilih terkunci mulai sekarang; simpan sidik jarinya
+                $changes['voter_list_hash'] = voterListFingerprint($pdo, $electionId);
             }
             $changes['status'] = $new['status'] = $status;
         }

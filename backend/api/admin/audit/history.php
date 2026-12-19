@@ -20,7 +20,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../../includes/auth.php';
 
 requireMethod('GET');
-requireAuth('admin');
+$admin = requireAuth('admin');
 $pdo = getDatabaseConnection();
 
 // ---- parameter umum ----
@@ -48,6 +48,15 @@ if (isset($_GET['election_id'])) {
 }
 
 // ---- type = chain ----
+// Pemilihan yang diminta harus milik admin ini.
+if ($electionId !== null) {
+    $own = $pdo->prepare('SELECT 1 FROM elections WHERE id = ? AND created_by = ?');
+    $own->execute([$electionId, $admin['id']]);
+    if ($own->fetchColumn() === false) {
+        jsonError('Pemilihan tidak ditemukan', 404);
+    }
+}
+
 if ($type === 'chain') {
     if ($electionId === null) {
         jsonError('election_id wajib untuk type=chain', 422, ['election_id' => 'Wajib diisi']);
@@ -84,8 +93,9 @@ if ($type === 'chain') {
 }
 
 // ---- type = logs ----
-$where  = [];
-$params = [];
+// Log aktivitas: hanya tindakan admin ini sendiri.
+$where  = ['a.user_id = ?'];
+$params = [$admin['id']];
 
 if ($electionId !== null) {
     $where[]  = "a.entity_type = 'election' AND a.entity_id = ?";

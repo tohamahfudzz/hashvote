@@ -25,8 +25,12 @@ if ($candidateId === null) {
 
 $pdo = getDatabaseConnection();
 
-$stmt = $pdo->prepare('SELECT election_id FROM candidates WHERE id = ?');
-$stmt->execute([$candidateId]);
+$stmt = $pdo->prepare(
+    'SELECT c.election_id FROM candidates c
+       JOIN elections e ON e.id = c.election_id
+      WHERE c.id = ? AND e.created_by = ?'
+);
+$stmt->execute([$candidateId, $admin['id']]);
 $electionId = $stmt->fetchColumn();
 if ($electionId === false) {
     jsonError('Kandidat tidak ditemukan', 404);
@@ -36,7 +40,7 @@ $electionId = (int) $electionId;
 $pdo->beginTransaction();
 
 try {
-    $election = lockElection($pdo, $electionId);
+    $election = lockElection($pdo, $electionId, $admin['id']);
     if ($election === null) {
         $pdo->rollBack();
         jsonError('Pemilihan tidak ditemukan', 404);

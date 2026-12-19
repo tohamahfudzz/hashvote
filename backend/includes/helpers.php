@@ -101,13 +101,14 @@ function isElectionOpen(array $election, ?int $now = null): bool
  * perubahan kandidat/pemilih tidak bisa berlomba dengan pembukaan
  * pemilihan atau suara yang sedang masuk.
  */
-function lockElection(PDO $pdo, int $electionId): ?array
+function lockElection(PDO $pdo, int $electionId, int $ownerId): ?array
 {
+    // Hanya pemilik (created_by) yang boleh mengunci/mengubah pemilihan.
     $stmt = $pdo->prepare(
         'SELECT id, election_name, status, start_date, end_date
-           FROM elections WHERE id = ? FOR UPDATE'
+           FROM elections WHERE id = ? AND created_by = ? FOR UPDATE'
     );
-    $stmt->execute([$electionId]);
+    $stmt->execute([$electionId, $ownerId]);
     $row = $stmt->fetch();
 
     return $row === false ? null : $row;
@@ -212,4 +213,62 @@ function queryInt(string $key): ?int
     }
 
     return (int) $value;
+}
+
+
+/**
+ * Pembatas pencarian/undangan akun per sesi admin: maksimal 60 pencarian per
+ * 60 detik, agar daftar pengguna tidak bisa disisir. $cost = jumlah username
+ * yang dicari pada permintaan ini.
+ */
+function throttleUserLookup(int $cost = 1): void
+{
+    startSecureSession();
+
+    $limit  = 60;
+    $window = 60;
+    $now    = time();
+    $hits   = array_values(array_filter(
+        $_SESSION['lookup_hits'] ?? [],
+        static fn ($t): bool => is_int($t) && $t > $now - $window
+    ));
+
+    if (count($hits) + $cost > $limit) {
+        jsonError('Terlalu banyak pencarian. Tunggu sebentar lalu coba lagi.', 429);
+    }
+
+    for ($i = 0; $i < $cost; $i++) {
+        $hits[] = $now;
+    }
+    $_SESSION['lookup_hits'] = $hits;
+}
+
+
+/**
+ * Sidik jari daftar pemilih: SHA-256 dari "election_id=<id>", baris baru, lalu
+ * username_unik semua pemilih terdaftar (urut A-Z, dipisah baris baru).
+ * Siapa pun bisa menghitung ulang dari daftar yang ditampilkan.
+ */
+function voterListFingerprint(PDO $pdo, int $electionId): string
+{
+    $stmt = $pdo->prepare(
+        'SELECT u.username_unik
+           FROM election_voters ev
+           JOIN users u ON u.id = ev.user_id
+          WHERE ev.election_id = ?'
+    );
+    $stmt->execute([$electionId]);
+    $names = $stmt->fetchAll(PDO::FETCH_COLUMN);
+    sort($names, SORT_STRING);
+
+    return hash('sha256', 'election_id=' . $electionId . "\n" . implode("\n", $names));
+}
+
+/**
+ * Apakah daftar pemilih masih sama dengan saat pemilihan diaktifkan?
+ * null = belum ada sidik jari tersimpan (draft atau pemilihan lama).
+ */
+function voterListIntact(?string $lockedHash, string $currentFingerprint): ?bool
+{
+    return $lockedHash === null ? null : hash_equals($lockedHash, $currentFingerprint);
 }

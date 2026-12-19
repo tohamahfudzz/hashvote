@@ -53,7 +53,7 @@ $pdo = getDatabaseConnection();
 $pdo->beginTransaction();
 
 try {
-    $election = lockElection($pdo, $electionId);
+    $election = lockElection($pdo, $electionId, $admin['id']);
     if ($election === null) {
         $pdo->rollBack();
         jsonError('Pemilihan tidak ditemukan', 404);

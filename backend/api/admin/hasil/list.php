@@ -20,7 +20,7 @@ require_once __DIR__ . '/../../../includes/auth.php';
 require_once __DIR__ . '/../../../security/hash_chain.php';
 
 requireMethod('GET');
-requireAuth('admin');
+$admin = requireAuth('admin');
 
 $electionId = queryInt('election_id');
 if ($electionId === null) {
@@ -31,9 +31,9 @@ $pdo = getDatabaseConnection();
 
 $stmt = $pdo->prepare(
     'SELECT id, election_name, status, start_date, end_date, result_published
-       FROM elections WHERE id = ?'
+       FROM elections WHERE id = ? AND created_by = ?'
 );
-$stmt->execute([$electionId]);
+$stmt->execute([$electionId, $admin['id']]);
 $election = $stmt->fetch();
 if ($election === false) {
     jsonError('Pemilihan tidak ditemukan', 404);
