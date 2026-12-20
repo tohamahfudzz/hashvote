@@ -57,9 +57,11 @@ try {
         $pdo->rollBack();
         jsonError('Pemilihan tidak ditemukan', 404);
     }
- if (electionPhase($election) !== 'draft') {
+    if (electionPhase($election) !== 'draft') {
         $pdo->rollBack();
         jsonError('Daftar pemilih terkunci setelah pemilihan diaktifkan', 409);
+    }
+
     throttleUserLookup(count($usernames));
 
     // Hanya akun pemilih yang aktif. Admin tidak bisa diundang menjadi pemilih.
